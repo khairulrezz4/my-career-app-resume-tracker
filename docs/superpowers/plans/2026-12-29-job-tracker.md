@@ -151,7 +151,7 @@ test.each([['https://a.example', true], ['http://a.example', true], ['javascript
 
 ### Task 3: Database, access rules, and database checks
 
-**Files:** Create `supabase/config.toml` (from `npx supabase init`), the migration, and both pgTAP files; Modify `.github/workflows/pipeline_dso.yaml`
+**Files:** Create `supabase/config.jsonc` (from `npx supabase init`), the migration, and both pgTAP files; Modify `.github/workflows/pipeline_dso.yaml`
 
 **Interfaces:**
 - Produces: tables and columns that match the Task 2 types, plus `user_id`. Private bucket `resumes`. Object path `<user id>/<uuid>.<pdf|docx>`. Pipeline job id `database`.
