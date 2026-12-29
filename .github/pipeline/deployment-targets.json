@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "targets": [
+    {
+      "environment": "production",
+      "branchPatterns": ["main"],
+      "provider": "",
+      "target": "",
+      "deployCommand": "",
+      "requiresApproval": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env*
+.wrangler/
+.superpowers/
+supabase/.temp/
+supabase/.branches/
+.claude/settings.local.json
+*.csv
+*.pdf
+*.docx
+export-*.json
