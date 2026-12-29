@@ -1,6 +1,5 @@
 import { afterAll, beforeAll, expect, test, vi } from 'vitest'
 import {
-  type Application,
   filterApplications,
   isOverdue,
   isSafeLink,
@@ -8,6 +7,7 @@ import {
   needsFollowUp,
   sortApplications,
 } from './domain'
+import { app } from './test-data'
 
 const now = new Date('2026-12-29T17:00:00Z') // 01:00 on 30 December in Kuala Lumpur
 
@@ -17,24 +17,6 @@ beforeAll(() => {
 afterAll(() => {
   vi.unstubAllEnvs()
 })
-
-function app(overrides: Partial<Application> = {}): Application {
-  return {
-    id: '1',
-    company: 'Acme',
-    role: 'Engineer',
-    status: 'Saved',
-    date_applied: null,
-    job_link: null,
-    job_description: '',
-    next_action: '',
-    next_action_due: null,
-    resume_id: null,
-    last_update: '2026-12-28T00:00:00Z',
-    created_at: '2026-12-01T00:00:00Z',
-    ...overrides,
-  }
-}
 
 test('uses the local date', () => expect(localDate(now)).toBe('2026-12-30'))
 
