@@ -1,0 +1,323 @@
+:root {
+  --desk: #dfe8e4;
+  --paper: #ffffff;
+  --ink: #17324d;
+  --line: #a9bbb5;
+  --action: #14558f;
+  --overdue: #a3201b;
+  --follow-up: #7a4b00;
+  --heading: Bahnschrift, "DIN Alternate", "Roboto Condensed", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--desk);
+  font:
+    1rem / 1.45 "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+
+[data-status="Saved"] {
+  --tab: #54697a;
+}
+[data-status="Applied"] {
+  --tab: #14558f;
+}
+[data-status="Interview"] {
+  --tab: #6b409e;
+}
+[data-status="Offer"] {
+  --tab: #17693f;
+}
+[data-status="Rejected"] {
+  --tab: #8c4237;
+}
+[data-status="No reply"] {
+  --tab: #75591a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--heading);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+button,
+input,
+select {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #5f756e;
+  border-radius: 4px;
+  color: inherit;
+  background: var(--paper);
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.primary,
+[aria-pressed="true"] {
+  border-color: var(--action);
+  color: #ffffff;
+  background: var(--action);
+}
+
+:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 2px;
+}
+
+[role="alert"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.9rem;
+  border-left: 5px solid var(--overdue);
+  background: var(--paper);
+}
+
+header,
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: end;
+}
+
+header {
+  align-items: center;
+  padding: 1rem 1.5rem;
+}
+
+header h1 {
+  margin-right: auto;
+}
+
+main {
+  padding: 0 1.5rem 2rem;
+}
+
+.controls {
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.controls fieldset {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.controls fieldset button:first-of-type {
+  border-radius: 4px 0 0 4px;
+}
+
+.controls fieldset button:last-of-type {
+  border-radius: 0 4px 4px 0;
+}
+
+label {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.sign-in {
+  display: grid;
+  gap: 1.25rem;
+  width: min(100%, 24rem);
+  margin: 12vh auto 0;
+}
+
+.sign-in form {
+  display: grid;
+  gap: 1rem;
+}
+
+.sign-in p {
+  margin: 0;
+}
+
+.sign-in img {
+  width: 12rem;
+  padding: 0.5rem;
+  background: #ffffff;
+}
+
+.sign-in code {
+  overflow-wrap: anywhere;
+}
+
+.open {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 650;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.mark {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0 0.45rem;
+  border-radius: 3px;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.overdue {
+  background: var(--overdue);
+}
+
+.follow-up {
+  background: var(--follow-up);
+}
+
+.due {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.list {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+}
+
+.list th,
+.list td {
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.list thead th {
+  font-family: var(--heading);
+  font-weight: 600;
+}
+
+.list tbody th {
+  border-left: 6px solid var(--tab);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(12rem, 1fr));
+  gap: 0.9rem;
+  overflow-x: auto;
+  padding: 3px 3px 1rem;
+}
+
+.board section {
+  display: flex;
+  flex-direction: column;
+}
+
+.board h2 {
+  align-self: start;
+  padding: 0.35rem 1.4rem 0.3rem 0.8rem;
+  color: #ffffff;
+  background: var(--tab);
+  clip-path: polygon(0 0, calc(100% - 0.9rem) 0, 100% 100%, 0 100%);
+  font-size: 1.05rem;
+}
+
+.count {
+  margin-left: 0.3rem;
+  font-weight: 400;
+}
+
+.board ul {
+  flex: 1;
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  min-height: 12rem;
+  margin: 0;
+  padding: 0.6rem;
+  border-top: 4px solid var(--tab);
+  background: #cbd8d2;
+  list-style: none;
+}
+
+.board li {
+  padding: 0.7rem;
+  border-radius: 2px;
+  background: var(--paper);
+  cursor: grab;
+}
+
+.board li p {
+  margin: 0.15rem 0;
+  overflow-wrap: anywhere;
+}
+
+.board li .mark {
+  margin: 0.15rem 0.3rem 0.15rem 0;
+}
+
+.board li select {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 44rem) {
+  .list thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .list,
+  .list tbody,
+  .list tr,
+  .list tbody th,
+  .list td {
+    display: block;
+  }
+
+  .list tbody th,
+  .list td {
+    padding: 0.25rem 0.9rem;
+    border: 0;
+  }
+
+  .list tr {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+    border-left: 6px solid var(--tab);
+  }
+
+  .list td:empty {
+    display: none;
+  }
+}
